@@ -10,9 +10,9 @@ TARGET := aoc26
 
 all: $(OUT_DIR)/$(TARGET)
 
-$(OUT_DIR)/$(TARGET): $(SRC_DIR)/main.s
+$(OUT_DIR)/$(TARGET): $(SRC_DIR)/harness.c $(SRC_DIR)/main.s
 	mkdir -p $(OUT_DIR)
-	$(AS) $< $(AS_FLAGS) -Wl,-Map=$(OUT_DIR)/aoc.map -o $@
+	$(AS) $^ $(AS_FLAGS) -Wl,-Map=$(OUT_DIR)/aoc.map -o $@
 
 clean:
 	rm -f $(OUT_DIR)/*
